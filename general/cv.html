@@ -49,7 +49,7 @@ blockquote { margin: 0 0 4pt; padding-left: 9pt; border-left: 1.8pt solid var(--
 .ref b { color: #3c4043; }
 .edu p { margin: 0 0 1pt; }
 .pintro { color: var(--grey); font-style: italic; margin: 0 0 2pt; }
-.projects .proj { margin-top: 6pt; }
+.projects .proj { margin-top: 4.5pt; }
 </style>
 </head>
 <body>
@@ -247,61 +247,63 @@ blockquote { margin: 0 0 4pt; padding-left: 9pt; border-left: 1.8pt solid var(--
 
 <h2 class="page-break">PERSONAL PROJECTS</h2>
 <div class="projects">
-<p class="pintro">Open-source, outside paid work: spec-driven, C++11 with no third-party dependencies (easyai: C++17), tested in CI on Linux and macOS.</p>
+<p class="pintro">Open source at github.com/solariun, built outside paid work: spec-driven, with no third-party dependencies, tested in CI on Linux and macOS.</p>
 
 <div class="proj">
-<div class="jh"><div class="who"><span class="co">easyai</span></div><div class="meta">Flagship · C++17 · MIT · <span class="url">github.com/solariun/easyai</span></div></div>
-<div class="intro">Self-hosted AI agent platform for Linux: one command installs a hardened service that gives the user a private ChatGPT on their own hardware, behind their own firewall.</div>
+<div class="jh"><div class="who"><span class="co">easyai</span> — your own private AI, on your own hardware</div><div class="meta">C++17 · MIT · <span class="url">github.com/solariun/easyai</span></div></div>
+<div class="intro">One command turns a Linux box into a hardened AI service: a private ChatGPT that runs on the organisation's own hardware, keeps its data behind its own firewall and costs nothing per token.</div>
 <ul>
-<li>One C++17 library (llama.cpp engine, agent sessions, tools, RAG, MCP server and client) with thin binaries on top; speaks the OpenAI, Ollama and MCP protocols from one process.</li>
-<li>Hardened systemd service, pinned and SHA-256-verified dependencies, optional TLS and Bearer authentication; 11 AI-assisted security review passes, every finding fixed personally.</li>
-<li>Runs a 321B-parameter mixture-of-experts model on a mini-PC by paging experts from disk; voice in and out via whisper.cpp and Kokoro.</li>
+<li><b>Drop-in compatible:</b> one process speaks the OpenAI, Ollama and Model Context Protocol APIs, so existing tools, Claude Desktop, Cursor and Continue connect with no code change; any local command becomes a model tool through a JSON manifest.</li>
+<li><b>Big models, small machines:</b> pages mixture-of-experts weights from disk with a GPU hot-expert cache, running a 321B-parameter model on a mini-PC with an integrated GPU; auto-detects Vulkan, CUDA, ROCm or Metal, down to a Raspberry Pi.</li>
+<li><b>Built to be trusted:</b> hardened systemd service, pinned and SHA-256-verified dependencies, optional TLS and token authentication; 11 security review passes, every finding fixed.</li>
 </ul>
 </div>
 
 <div class="proj">
-<div class="jh"><div class="who"><span class="co">arduinoEmu + edb</span></div><div class="meta">C++11 · AVR + ARM Cortex-M · MIT · <span class="url">github.com/solariun/arduinoEmu</span></div></div>
-<div class="intro">Microcontroller emulator and debugger for the terminal that runs unmodified Arduino firmware on five boards: Nano, Mega 2560, ATtiny2313, Zero and Due.</div>
+<div class="jh"><div class="who"><span class="co">AtomicX</span> — real threads where an RTOS does not fit</div><div class="meta">C++11 · v1.3.0 · MIT · <span class="url">github.com/solariun/atomicx</span></div></div>
+<div class="intro">Firmware written as clear, sequential threads instead of tangled state machines, on chips as small as an ATtiny85 with 512 bytes of RAM, and the same code on ESP32, STM32 or Linux.</div>
 <ul>
-<li><b>Why it matters:</b> the emulated board is deterministic and scriptable, so a timing or peripheral fault is stepped through at source level on a laptop and then kept as a regression test in CI, with no hardware attached.</li>
-<li><b>edb</b>, one debugger core with three front ends: a gdb-style command line, VS Code over the Debug Adapter Protocol, and the GDB remote protocol for arm-none-eabi-gdb and avr-gdb; its own DWARF 2–5 reader.</li>
+<li><b>Zero stack displacement:</b> threads run on the real C stack and save only the bytes they use at each switch, with nothing but <code>setjmp</code> / <code>longjmp</code> and <code>memcpy</code>: no assembly, no hardware timer, no OS, one <code>.hpp</code> and one <code>.cpp</code>.</li>
+<li><b>Full IPC:</b> wait / notify, queues, semaphores, read-write mutexes with timeouts, data pipes and broadcast messages, with RAII guards; fixed stacks with zero heap, or stacks that size themselves.</li>
 </ul>
 </div>
 
 <div class="proj">
-<div class="jh"><div class="who"><span class="co">TUIRadio</span></div><div class="meta">C++11 · Linux + macOS · GPL-3.0 · <span class="url">github.com/solariun/TUIRadio</span></div></div>
-<div class="intro">Software-defined radio receiver for the terminal: one static binary with its own USB drivers (RTL-SDR, HackRF, SDRplay, ICOM), DSP, decoders and video codecs, from HF to 6 GHz.</div>
+<div class="jh"><div class="who"><span class="co">CorePartitionOS</span> — one threading model, 8 to 64 bits</div><div class="meta">C99 · v2.7.1 · MIT · <span class="url">github.com/solariun/corepartition</span></div></div>
+<div class="intro">A portable cooperative operating system in plain C99 with no assembly: the same application code runs on 8, 16, 32 and 64-bit processors, from an ATtiny85 to a Raspberry Pi, Linux, macOS and Windows.</div>
 <ul>
-<li>Analogue and digital modes, ADS-B, AIS, APRS, DAB / DRM and DVB-T2, with H.264 and HEVC decoders written from the ITU-T standards; a one-button emergency (EMCOMM) panel.</li>
-<li>Built for hostile input: decoders fuzzed with about 195 million crafted inputs under ASan / UBSan; static release binaries with SHA-256 sums.</li>
+<li><b>Real threads, tiny cost:</b> isolated stack pages at 48 bytes of context on 8-bit and 168 bytes on 64-bit targets; a soft real-time scheduler whose tick the developer defines; a fully static mode with no malloc.</li>
+<li><b>Safe coordination:</b> locks and shared locks, notifications with payload, a publish / subscribe broker, interrupt-safe notify and deadlock detection; packaged as an Arduino library.</li>
 </ul>
 </div>
 
 <div class="proj">
-<div class="jh"><div class="who"><span class="co">Graphicx</span></div><div class="meta">C++11 · MIT · <span class="url">github.com/solariun/Graphicx</span></div></div>
-<div class="intro">Terminal graphics and UI toolkit beneath TUIRadio and arduinoEmu: about 40 widgets, 60 fps differential rendering, offscreen rendering for automated UI tests, two security reviews.</div>
+<div class="jh"><div class="who"><span class="co">Graphicx</span> — rich user interfaces in any terminal</div><div class="meta">C++11 · MIT · <span class="url">github.com/solariun/Graphicx</span></div></div>
+<div class="intro">Pictures, video and complete applications in a text terminal, with nothing to install: a full operator interface on a headless or embedded device, over SSH, without a GUI stack. TUIRadio and arduinoEmu are built on it.</div>
+<ul>
+<li><b>Toolkit:</b> about 40 widgets (tables, trees, menus, dialogs, plots, waterfalls, gauges, heatmaps, a map view), layouts that follow the window size, and a renderer that sends only the cells that changed, fast enough for 60 fps video.</li>
+<li><b>Testable and safe:</b> whole interfaces render offscreen for automated tests and PNG export; control and bidi characters are sanitised; two security reviews, one independent.</li>
+</ul>
 </div>
 
 <div class="proj">
-<div class="jh"><div class="who"><span class="co">AtomicX</span> · <span class="co">CorePartitionOS</span></div><div class="meta">C++11 / C99 · MIT · <span class="url">github.com/solariun/atomicx</span></div></div>
-<div class="intro">Cooperative threading for microcontrollers with 512 bytes of RAM up to Linux hosts, with no assembly: threads, queues, semaphores, mutexes and message brokers; tested on AVR, ESP8266 / ESP32, STM32, Cortex-M0 / M3 and RISC-V.</div>
+<div class="jh"><div class="who"><span class="co">arduinoEmu + edb</span> — firmware debugging without the board</div><div class="meta">C++11 · MIT · <span class="url">github.com/solariun/arduinoEmu</span></div></div>
+<div class="intro">Runs unmodified Arduino firmware on five emulated AVR and ARM Cortex-M boards, deterministic and scriptable, with edb, a debugger for the terminal, VS Code and gdb, so faults are stepped through on a laptop and kept as regression tests in CI.</div>
 </div>
 
 <div class="proj">
-<div class="jh"><div class="who"><span class="co">AX25Toolkit</span></div><div class="meta">C++11 · Linux + macOS · <span class="url">github.com/solariun/ax25toolkit</span></div></div>
-<div class="intro">AX.25 packet radio over KISS: a Bluetooth bridge that turns handheld radios into TNCs, a software modem, and a multi-connection BBS with a built-in scripting engine; 194 GoogleTest tests.</div>
+<div class="jh"><div class="who"><span class="co">TUIRadio</span> · <span class="co">AX25Toolkit</span></div><div class="meta">C++11 · <span class="url">github.com/solariun</span></div></div>
+<div class="intro">TUIRadio: a software-defined radio receiver with its own USB drivers, DSP and H.264 / HEVC decoders, fuzzed with about 195 million hostile inputs. AX25Toolkit: packet radio over Bluetooth handheld radios, with a software modem and a scriptable BBS.</div>
 </div>
 </div>
-
 
 <h2>REFERENCES</h2>
-<blockquote>“His seniority, technical depth, and ability to quickly understand complex software and engineering challenges were already clearly evident.” … “He actively supported and coached colleagues, introduced and shared useful tools and approaches with the team.” … “I therefore have no hesitation in recommending Gustavo for a senior embedded software engineering position.”</blockquote>
+<blockquote>“His seniority, technical depth, and ability to quickly understand complex software and engineering challenges were already clearly evident.” … “I therefore have no hesitation in recommending Gustavo for a senior embedded software engineering position.”</blockquote>
 <div class="ref"><b>Martijn Scheltens</b>, Former Engineering Manager, We Drive Solar Electronic Controllers B.V. · m.scheltens@wedrivesolar.com · Full letter of reference (2 October 2026) attached as the last page.</div>
 
 <h2>EDUCATION &amp; LANGUAGES</h2>
 <div class="edu">
-<p><b>Education:</b> Universidade Estácio de Sá — English Language, Literature &amp; Letters</p>
-<p><b>Languages:</b> English (professional), Portuguese (native)</p>
+<p><b>Education:</b> Universidade Estácio de Sá — English Language, Literature &amp; Letters<span style="color:#aaa"> · </span><b>Languages:</b> English (professional), Portuguese (native)</p>
 </div>
 
 </body>
