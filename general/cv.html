@@ -13,7 +13,7 @@
 :root { --teal: #1b7d8c; --ink: #202326; --grey: #5f6368; --rule: #e6e8ea; }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { margin: 0; font-family: "InterS", sans-serif; font-size: 8.6pt; line-height: 1.39; color: var(--ink); }
+body { margin: 0; font-family: "InterS", sans-serif; font-feature-settings: "calt" 0; font-size: 8.6pt; line-height: 1.39; color: var(--ink); }
 .page-break { break-before: page; }
 header { display: flex; align-items: center; gap: 12pt; padding-bottom: 10pt; border-bottom: 0.8pt solid #2b2b2b; margin-bottom: 10pt; }
 header img { width: 60pt; height: 60pt; border-radius: 50%; object-fit: cover; }
@@ -48,6 +48,8 @@ blockquote { margin: 0 0 4pt; padding-left: 9pt; border-left: 1.8pt solid var(--
 .ref { color: var(--grey); font-size: 8.1pt; }
 .ref b { color: #3c4043; }
 .edu p { margin: 0 0 1pt; }
+.pintro { color: var(--grey); font-style: italic; margin: 0 0 2pt; }
+.projects .proj { margin-top: 6pt; }
 </style>
 </head>
 <body>
@@ -128,6 +130,9 @@ blockquote { margin: 0 0 4pt; padding-left: 9pt; border-left: 1.8pt solid var(--
 <div class="jh"><div class="who"><span class="co">ASML</span> — Senior Embedded Software Engineer</div><div class="when">Jul 2024 – Jul 2026</div></div>
 <div class="intro">FC-032 System Dynamics team, Air Mount project — one of the most precision-critical embedded control environments in existence. Designed and delivered features at the boundary between low-level mechatronic control and application-layer frameworks, under one of the strictest engineering processes in the industry.</div>
 <ul>
+<li><b>Feature lead, earthquake feature (MSD and EDV):</b> led the feature from specification through implementation. Because of its complexity the feature is still under assessment; data collection from customer machines is now in deployment, so the algorithm can be fine-tuned on real field data.</li>
+<li><b>Signal analysis for KPIs:</b> implemented FFT-based analysis across several types of data sources to derive and monitor system KPIs.</li>
+<li><b>Sensor data pipeline with R&amp;D:</b> worked with an R&amp;D team to improve how sensor data is collected, filtered and sorted against KPIs.</li>
 <li>Specified and implemented real-time embedded C++11 control components interfacing with high-precision actuator and sensor systems.</li>
 <li>Designed framework / HAL-style layers that abstract hardware-level control behaviour into clean, testable, maintainable interfaces for upstream software teams, so that those teams depend on a defined contract rather than on hardware detail.</li>
 <li>Operated under strict engineering process: SOLID design, systematic code review, automated unit &amp; integration tests, and CI/CD integration pipelines.</li>
@@ -240,92 +245,54 @@ blockquote { margin: 0 0 4pt; padding-left: 9pt; border-left: 1.8pt solid var(--
 </ul>
 </div>
 
-<h2>PERSONAL PROJECTS</h2>
+<h2 class="page-break">PERSONAL PROJECTS</h2>
+<div class="projects">
+<p class="pintro">Open-source, outside paid work: spec-driven, C++11 with no third-party dependencies (easyai: C++17), tested in CI on Linux and macOS.</p>
 
 <div class="proj">
-<div class="jh"><div class="who"><span class="co">easyai</span></div><div class="meta">Flagship · C++17 · 2024 – present · MIT · <span class="url">github.com/solariun/easyai</span></div></div>
-<div class="intro">Complete open-source, self-hosted AI agent platform for Linux. One command installs a hardened service that gives the user a private ChatGPT — running on their hardware, with their data, behind their firewall. Architect and sole engineer, applying embedded-systems engineering discipline to modern AI tooling.</div>
+<div class="jh"><div class="who"><span class="co">easyai</span></div><div class="meta">Flagship · C++17 · MIT · <span class="url">github.com/solariun/easyai</span></div></div>
+<div class="intro">Self-hosted AI agent platform for Linux: one command installs a hardened service that gives the user a private ChatGPT on their own hardware, behind their own firewall.</div>
 <ul>
-<li><b>Security review and hardening:</b> 11 AI-assisted security review passes (Apr – Nov 2026) using Anthropic's Claude Fable models, with every finding triaged and fixed personally; systemd unit with <code>OOMScoreAdjust=-700</code>, <code>CPUSchedulingPolicy=fifo</code>, <code>LimitMEMLOCK=infinity</code> and mlock; request and output caps; optional TLS and Bearer authentication; journald telemetry and Prometheus <code>/metrics</code>.</li>
-<li><b>Supply chain:</b> one-command install with auto-detected Vulkan / CUDA / ROCm / Metal backend or CPU fallback, with pinned and SHA-256-verified dependencies; runs on x86 mini-PCs and workstations, Apple Silicon and Raspberry Pi 4/5.</li>
-<li><b>Architecture:</b> one unified C++17 library, libeasyai (local llama.cpp engine, OpenAI-protocol client, agent session API, tool builder, RAG store, MCP server and client), with thin binaries on top: <code>easyai-server</code>, <code>easyai-cli</code>, <code>easyai-mcp-server</code> and <code>easyai-local</code>.</li>
-<li><b>easyai-server:</b> drop-in llama-server replacement speaking OpenAI, Ollama, Model Context Protocol and OpenAI audio from one process, with SSE streaming and an embedded web chat UI.</li>
-<li><b>Agent tool surface:</b> web search over a 5-engine fallback cascade, web fetch, sandboxed filesystem and shell, stdlib-only Python evaluation under strict resource caps, a planning tool, and persistent Markdown knowledge memory (7 tools); split / unified tool modes tuned for small models.</li>
-<li><b>Extensibility:</b> any local command becomes a model tool through a JSON manifest — no AI code required; MCP client to consume remote tool servers; delegation to remote models; standalone MCP provider for Claude Desktop, Cursor and Continue.</li>
-<li><b>Models dashboard:</b> hardware-aware fit scoring of Hugging Face GGUF models, live search, download manager and one-click model hot-swap; per-model INI profiles.</li>
-<li><b>Models larger than RAM:</b> paged MoE expert loading from disk with a GPU hot-expert cache and prefetch — a 321B-parameter MoE runs on a mini-PC with an integrated GPU; MTP and draft speculative decoding; quantised KV cache and flash-attention.</li>
-<li><b>Voice:</b> speech-to-text via whisper.cpp, text-to-speech via Kokoro-82M in C++, and an always-listening voice assistant (ALSA on Linux, CoreAudio on macOS).</li>
+<li>One C++17 library (llama.cpp engine, agent sessions, tools, RAG, MCP server and client) with thin binaries on top; speaks the OpenAI, Ollama and MCP protocols from one process.</li>
+<li>Hardened systemd service, pinned and SHA-256-verified dependencies, optional TLS and Bearer authentication; 11 AI-assisted security review passes, every finding fixed personally.</li>
+<li>Runs a 321B-parameter mixture-of-experts model on a mini-PC by paging experts from disk; voice in and out via whisper.cpp and Kokoro.</li>
 </ul>
 </div>
 
 <div class="proj">
 <div class="jh"><div class="who"><span class="co">arduinoEmu + edb</span></div><div class="meta">C++11 · AVR + ARM Cortex-M · MIT · <span class="url">github.com/solariun/arduinoEmu</span></div></div>
-<div class="intro">Microcontroller emulator and debugger for the terminal that runs unmodified Arduino firmware (<code>.hex</code>, <code>.elf</code>, <code>.bin</code>) on five boards — Nano, Mega 2560, ATtiny2313, Zero and Due — in strict C++11 with no third-party libraries. Grown from nanoemu; the boards are also a reusable C++ library.</div>
+<div class="intro">Microcontroller emulator and debugger for the terminal that runs unmodified Arduino firmware on five boards: Nano, Mega 2560, ATtiny2313, Zero and Due.</div>
 <ul>
-<li><b>Why it matters:</b> firmware bugs are normally chased on a real board with a probe and a scope, and are hard to reproduce. arduinoEmu makes the board deterministic and scriptable — the same firmware and inputs give the same result on every run — so a timing or peripheral fault can be stepped through at source level on a laptop, then pinned down as an automated regression test in CI, with no hardware attached.</li>
-<li><b>Two CPU families:</b> AVR (ATmega328P, ATmega2560, ATtiny2313) and ARM — all of ARMv6-M plus ARMv7-M Thumb-2 (hardware divide, bitfields, IT blocks, LDREX / STREX) with NVIC and SysTick, for the SAMD21 (Cortex-M0+, 48 MHz) and SAM3X8E (Cortex-M3, 84 MHz); GPIO, timers / PWM, USART / SERCOM, ADC, DAC and external interrupts, timed against the simulated clock.</li>
-<li><b>edb, a gdb for the emulator:</b> one debugger core shared by the terminal UI and three front ends — a command line with gdb's command names and abbreviations, scriptable for CI with <code>-batch -ex</code> / <code>-x</code>; the Debug Adapter Protocol, so VS Code debugs the emulated board natively (source, function, conditional, hit-count, instruction and data breakpoints, instruction stepping, editable variables, registers, pins, memory and disassembly); and the GDB remote serial protocol, so arm-none-eabi-gdb and avr-gdb attach to it as to a hardware probe (breakpoints, write watchpoints, <code>target.xml</code>, <code>monitor</code> commands, <code>load</code> into flash).</li>
-<li><b>Source-level insight:</b> its own DWARF 2–5 reader (location lists, CFI unwinding, avr-gcc <code>-flto</code>) for the variables in scope; live registers, memory and peripherals, a serial console exposed as a pseudo-terminal, and an oscilloscope / logic analyser with FFT and waterfall.</li>
-<li><b>Engineering:</b> spec-driven (normative <code>spec.md</code>); 326 checks in 6 test programs, one driving a real gdb session, clean under ASan / UBSan; two security reviews with every finding fixed; the remote-debug server listens on localhost only by default; CI on Ubuntu and macOS runs every board's example headless.</li>
+<li><b>Why it matters:</b> the emulated board is deterministic and scriptable, so a timing or peripheral fault is stepped through at source level on a laptop and then kept as a regression test in CI, with no hardware attached.</li>
+<li><b>edb</b>, one debugger core with three front ends: a gdb-style command line, VS Code over the Debug Adapter Protocol, and the GDB remote protocol for arm-none-eabi-gdb and avr-gdb; its own DWARF 2–5 reader.</li>
 </ul>
 </div>
 
 <div class="proj">
 <div class="jh"><div class="who"><span class="co">TUIRadio</span></div><div class="meta">C++11 · Linux + macOS · GPL-3.0 · <span class="url">github.com/solariun/TUIRadio</span></div></div>
-<div class="intro">Software-defined radio receiver for the text terminal: one static binary with its own USB drivers, DSP, decoders and codecs — no librtlsdr, no libusb — so the same receiver runs over SSH on a Raspberry Pi or on a workstation, from HF to 6 GHz. Every part is also a reusable static library.</div>
+<div class="intro">Software-defined radio receiver for the terminal: one static binary with its own USB drivers (RTL-SDR, HackRF, SDRplay, ICOM), DSP, decoders and video codecs, from HF to 6 GHz.</div>
 <ul>
-<li><b>Hardware, each with its own driver:</b> RTL-SDR (R820T / R828D, Blog V4, E4000, FC0013 tuners), HackRF One, MSi2500 / SDRplay RSP1, and ICOM transceivers (IC-705, IC-7300MK2, IC-7610, IC-9700, IC-R8600, IC-905, IC-7851) over USB or the network; rtl_tcp client and server.</li>
-<li><b>Demodulation and decoding:</b> WFM stereo with RDS, NFM, AM, SAM, SSB and CW; FT8, FT4, WSPR, JS8, PSK31 / 63 / 125, RTTY, CW, NAVTEX, DSC, SSTV and weather fax; AX.25 / APRS, ACARS, VDL2, ADS-B / Mode S with a live map, AIS, LoRa / Meshtastic; FreeDV; DAB / DAB+ and DRM broadcast; ISDB-T one-seg, DVB-T2 and DVB-S / S2 amateur TV.</li>
-<li><b>Video in the terminal:</b> H.264 (Baseline / Main / High, CABAC) and HEVC Main / Main 10 decoders written from the ITU-T standards, showing live digital TV through Graphicx; AAC, MP2 and Codec 2 ported in.</li>
-<li><b>Emergency (EMCOMM) panel:</b> one red button opens a panel designed for stressful moments — a large UTC clock, the IARU region's emergency and calling channels on keys 1–9, ordered by what the connected receiver can tune, automatic recording, a UTC log, flmsg form capture with checksum verification and an ICS-213 message form.</li>
-<li><b>Hostile input by design:</b> anyone with a transmitter can send it crafted signals, so its decoders and codecs were fuzzed with about 195 million hostile inputs under ASan / UBSan, and received text is sanitised before it reaches the terminal or disk. Spec-driven, 47 test programs; release CI builds fully static Linux x86_64 / arm64 and universal macOS binaries with SHA-256 sums.</li>
+<li>Analogue and digital modes, ADS-B, AIS, APRS, DAB / DRM and DVB-T2, with H.264 and HEVC decoders written from the ITU-T standards; a one-button emergency (EMCOMM) panel.</li>
+<li>Built for hostile input: decoders fuzzed with about 195 million crafted inputs under ASan / UBSan; static release binaries with SHA-256 sums.</li>
 </ul>
 </div>
 
 <div class="proj">
-<div class="jh"><div class="who"><span class="co">Graphicx</span></div><div class="meta">C++11 · Linux + macOS · MIT · <span class="url">github.com/solariun/Graphicx</span></div></div>
-<div class="intro">Pictures, video and complete user interfaces in any text terminal, in C++11 with nothing to install. The UI layer beneath TUIRadio and arduinoEmu: simple enough for a ten-line program, open enough for custom widgets, an own main loop and offscreen testing.</div>
-<ul>
-<li><b>Rendering:</b> half-block, coloured-ASCII and ASCII picture styles plus quadrant, braille and dot cells, in xterm-256 or truecolor; a screen that sends only the cells that changed, with synchronised output, making 60 fps animation and video practical; anti-aliased pixel canvas, gradients, bitmap fonts and colormaps; JPG / PNG / BMP / GIF in, PNG out.</li>
-<li><b>UI toolkit:</b> about 40 widgets (tables, trees, tabs, menus, dialogs, plots, waterfalls, gauges, heatmaps, a map view), coordinate-free layouts that follow the window size, splitters, actions shared by keys, menus and toolbars, and forms bound to variables.</li>
-<li><b>Testable and safe:</b> <code>TestScreen</code> renders a whole UI offscreen for automated tests and PNG export; control and bidi characters are sanitised; two security reviews, one independent; clean under ASan / UBSan; spec-driven.</li>
-</ul>
+<div class="jh"><div class="who"><span class="co">Graphicx</span></div><div class="meta">C++11 · MIT · <span class="url">github.com/solariun/Graphicx</span></div></div>
+<div class="intro">Terminal graphics and UI toolkit beneath TUIRadio and arduinoEmu: about 40 widgets, 60 fps differential rendering, offscreen rendering for automated UI tests, two security reviews.</div>
 </div>
 
 <div class="proj">
-<div class="jh"><div class="who"><span class="co">AtomicX</span></div><div class="meta">C++11 · v1.3.0 · MIT · <span class="url">github.com/solariun/atomicx</span></div></div>
-<div class="intro">General-purpose cooperative thread library for embedded applications, running bare-metal on a single core or confined inside another RTOS, from 512-byte-RAM microcontrollers such as the ATtiny85 up to Linux and macOS hosts. A single .hpp + .cpp with no OS, hardware timer or assembly required.</div>
-<ul>
-<li>Stackful cooperative coroutines with zero stack displacement: threads run on the real C stack and back up only the bytes they use on each context switch, using nothing but <code>setjmp</code> / <code>longjmp</code> and <code>memcpy</code>.</li>
-<li>Two stack modes: fixed-size user buffers with zero heap use, or self-managed stacks that resize automatically.</li>
-<li>Rich IPC: Wait/Notify and WaitAny signalling, thread-safe queues, semaphores, read-write mutexes with timeouts, Send/Receive data pipes and broadcast messaging; RAII smartMutex and smartSemaphore wrappers.</li>
-<li>Scheduling: self-registering threads through an intrusive linked list, user-defined tick source, and an optional dynamic nice that lets the kernel auto-tune thread timing.</li>
-<li>Tested on Arduino AVR (Uno, Mega, ATtiny85), ESP8266, ESP32, STM32 and Linux / macOS; ESP8266 DotMatrix reference project with Serial and Telnet terminals.</li>
-</ul>
-</div>
-
-<div class="proj">
-<div class="jh"><div class="who"><span class="co">CorePartitionOS</span></div><div class="meta">C99 · v2.7.1 · MIT · <span class="url">github.com/solariun/corepartition</span></div></div>
-<div class="intro">Lightweight single-core cooperative-thread operating system and library in portable C99 with no assembly, for 8, 16, 32 and 64-bit processors and microcontrollers. Real threads with isolated stack pages, not proto-threads, at a context cost of 48 bytes on 8-bit to 168 bytes on 64-bit targets.</div>
-<ul>
-<li>Momentum Scheduler: tick-based soft real-time scheduling, where the developer defines what a tick means (seconds, milliseconds, microseconds or kernel cycles).</li>
-<li>Synchronisation and IPC: Lock / SharedLock, pointer-based VariableLock notifications with payload, Wait / Notify with tagged messages, an async publish / subscribe message broker, interrupt-safe notify and publish, and deadlock detection.</li>
-<li>Fully static mode with no malloc for the smallest targets, plus stack-overflow handling and memory-sizing helpers.</li>
-<li>Tested on ATtiny85, ATmega328P / 168 / 2560 / 32u4, ARM Cortex-M0 / M3 (Arduino Due, Zero, STM32 Blue Pill, nRF52840), ESP8266, ESP32, RISC-V (GD32VF103, Maix Bit) and Raspberry Pi, and on Linux, macOS, Windows, Solaris, HP-UX and BeOS; packaged as an Arduino library.</li>
-</ul>
+<div class="jh"><div class="who"><span class="co">AtomicX</span> · <span class="co">CorePartitionOS</span></div><div class="meta">C++11 / C99 · MIT · <span class="url">github.com/solariun/atomicx</span></div></div>
+<div class="intro">Cooperative threading for microcontrollers with 512 bytes of RAM up to Linux hosts, with no assembly: threads, queues, semaphores, mutexes and message brokers; tested on AVR, ESP8266 / ESP32, STM32, Cortex-M0 / M3 and RISC-V.</div>
 </div>
 
 <div class="proj">
 <div class="jh"><div class="who"><span class="co">AX25Toolkit</span></div><div class="meta">C++11 · Linux + macOS · <span class="url">github.com/solariun/ax25toolkit</span></div></div>
-<div class="intro">Self-contained C++11 library and tool suite implementing the AX.25 amateur packet radio link layer over KISS-mode TNCs, letting inexpensive Bluetooth handheld radios replace dedicated TNC hardware. Built with CI and a GoogleTest suite of 194 tests.</div>
-<ul>
-<li>bt_kiss_bridge: bridges BLE and Classic Bluetooth radios (Vero VR-N76 / VR-N7600, Radioddity GA-5WB, Kenwood TH-D74 / TH-D75) to a virtual KISS PTY or a multi-client TCP server, with native BlueZ and CoreBluetooth back ends and SDP channel discovery.</li>
-<li>kiss_modem: software TNC with soundcard DSP for AFSK 1200 / 300 baud and GMSK 9600 baud, with CM108, serial RTS and VOX PTT control.</li>
-<li>bbs: multi-connection AX.25 BBS with INI configuration, per-connection state machines, APRS beacons, SQLite storage and a built-in QBASIC-style scripting engine with TCP and HTTP access.</li>
-<li>Tooling: ax25tnc interactive TNC terminal, ax25send APRS sender, bt_sniffer KISS proxy tap, ax25sim PTY-based TNC simulator for hardware-free testing, and basic_tool offline BASIC debugger.</li>
-<li>One-command Linux installer that sets up the Bluetooth bridge and BBS as a chain of systemd services.</li>
-</ul>
+<div class="intro">AX.25 packet radio over KISS: a Bluetooth bridge that turns handheld radios into TNCs, a software modem, and a multi-connection BBS with a built-in scripting engine; 194 GoogleTest tests.</div>
 </div>
+</div>
+
 
 <h2>REFERENCES</h2>
 <blockquote>“His seniority, technical depth, and ability to quickly understand complex software and engineering challenges were already clearly evident.” … “He actively supported and coached colleagues, introduced and shared useful tools and approaches with the team.” … “I therefore have no hesitation in recommending Gustavo for a senior embedded software engineering position.”</blockquote>

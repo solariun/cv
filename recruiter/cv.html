@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gustavo Campos — CV</title>
+<style>
+@font-face { font-family: "InterS"; src: url(../assets/fonts/i400.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: "InterS"; src: url(../assets/fonts/i600.ttf); font-weight: 600; font-style: normal; }
+@font-face { font-family: "InterS"; src: url(../assets/fonts/i700.ttf); font-weight: 700; font-style: normal; }
+@font-face { font-family: "InterS"; src: url(../assets/fonts/i800.ttf); font-weight: 800; font-style: normal; }
+@font-face { font-family: "InterS"; src: url(../assets/fonts/i400i.ttf); font-weight: 400; font-style: italic; }
+@page { size: A4; margin: 40pt 42.5pt 36pt 42.5pt; }
+:root { --teal: #1b7d8c; --ink: #202326; --grey: #5f6368; --rule: #e6e8ea; --tint: #eef6f7; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "InterS", sans-serif; font-feature-settings: "calt" 0; font-size: 9.4pt; line-height: 1.45; color: var(--ink); }
+header { display: flex; align-items: center; gap: 12pt; padding-bottom: 9pt; border-bottom: 0.8pt solid #2b2b2b; margin-bottom: 8pt; }
+header img { width: 58pt; height: 58pt; border-radius: 50%; object-fit: cover; }
+header h1 { margin: 0; font-size: 23pt; font-weight: 800; letter-spacing: -0.3pt; line-height: 1.1; }
+header .title { color: var(--teal); font-weight: 600; font-size: 10.4pt; margin: 5pt 0 5pt; }
+header .contact { color: var(--grey); font-size: 8.1pt; line-height: 1.5; }
+header .contact span.sep { margin: 0 4pt; color: #aaa; }
+p { margin: 0 0 5pt; }
+h2 { color: var(--teal); font-size: 9.6pt; font-weight: 700; letter-spacing: 3.2pt; margin: 11pt 0 6pt; padding-bottom: 3pt; border-bottom: 0.6pt solid var(--rule); break-after: avoid; }
+h2.first { margin-top: 2pt; border-bottom: none; }
+.profile p { text-align: justify; }
+.wins { background: var(--tint); border-left: 2.2pt solid var(--teal); padding: 7pt 10pt 4pt; margin: 2pt 0 0; }
+.wins .lbl { color: var(--teal); font-weight: 700; font-size: 8.2pt; letter-spacing: 2pt; margin-bottom: 4pt; }
+table.skills { width: 100%; border-collapse: collapse; }
+table.skills td { vertical-align: top; padding: 3pt 0; border-bottom: 0.6pt solid var(--rule); }
+table.skills td.k { width: 24%; color: var(--teal); font-weight: 600; padding-right: 10pt; }
+.job { margin-top: 9pt; }
+.jh { break-after: avoid; }
+li { break-inside: avoid; }
+.jh { display: flex; justify-content: space-between; align-items: baseline; }
+.jh .who { font-weight: 700; }
+.jh .who .co { color: var(--teal); }
+.jh .when { color: var(--teal); font-weight: 600; font-size: 8.1pt; white-space: nowrap; }
+.intro { font-style: italic; color: var(--grey); margin: 1pt 0 2pt; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { position: relative; padding-left: 10pt; margin: 0 0 2.5pt; }
+li::before { content: "▸"; position: absolute; left: 0; top: 0.5pt; color: var(--teal); font-size: 6.8pt; }
+li b { font-weight: 700; }
+table.earlier { width: 100%; border-collapse: collapse; }
+table.earlier td { vertical-align: top; padding: 2.5pt 0; border-bottom: 0.6pt solid var(--rule); }
+table.earlier td.co { width: 22%; color: var(--teal); font-weight: 700; padding-right: 8pt; }
+table.earlier td.when { width: 13%; color: var(--teal); font-weight: 600; font-size: 8.1pt; text-align: right; white-space: nowrap; padding-left: 8pt; }
+.oss p { text-align: justify; }
+.oss b { color: var(--teal); }
+blockquote { margin: 0 0 3pt; padding-left: 9pt; border-left: 1.8pt solid var(--teal); font-style: italic; }
+.ref { color: var(--grey); font-size: 8.1pt; }
+.ref b { color: #3c4043; }
+.pintro { color: var(--grey); font-style: italic; margin: 0 0 3pt; }
+.page-break { break-before: page; }
+.letter p { text-align: justify; margin-bottom: 7pt; }
+.letter b { color: var(--teal); font-weight: 700; }
+.proj { margin-top: 8pt; }
+.jh .meta { color: #8a8f94; font-weight: 600; font-size: 7.6pt; letter-spacing: 0.5pt; text-transform: uppercase; white-space: nowrap; }
+.jh .meta .url { text-transform: none; letter-spacing: 0.2pt; }
+code { font-family: Menlo, monospace; font-size: 8.2pt; background: #f3f4f5; padding: 0 1.5pt; border-radius: 2pt; }
+h2.page-break { margin-top: 2pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER LETTER ============================== -->
+<header>
+  <img src="../assets/photo.jpg" alt="">
+  <div>
+    <h1>Gustavo Campos</h1>
+    <div class="title">Senior Embedded Linux Software Architect · Platform Security · Technical Lead</div>
+    <div class="contact">lgustavocampos@gmail.com<span class="sep">·</span>+31 621 913 818<span class="sep">·</span>Veldhoven, NL<span class="sep">·</span>available now<br>linkedin.com/in/lgustavocampos<span class="sep">·</span>github.com/solariun</div>
+  </div>
+</header>
+
+<div class="letter">
+<p>Dear Hiring Manager,</p>
+<p>I am writing to express my interest in joining your engineering team. For more than 30 years, in C and C++11, I have designed the systems that other engineers build on, owned the technical decisions behind them and carried products from first concept to production. My core strength is embedded Linux at the boundary between hardware, kernel and user space: the drivers, kernel modules, BSPs and system services that turn hardware into a platform application teams can rely on, with security designed in from the first decision.</p>
+<p><b>Recent work.</b> At ASML, in the FC-032 System Dynamics team on the Air Mount project, I was feature lead for the earthquake feature (MSD and EDV), from specification through implementation; data collection from customer machines is now being deployed so the algorithm can be tuned on field data. I also implemented FFT-based analysis across several data sources for KPIs, worked with R&amp;D on how sensor data is collected, filtered and sorted, and designed C++11 control components and HAL-style layers under a strict engineering process. Most recently, at We Drive Solar, I supported the Vehicle-to-Home project with Renault and built a tool to manage and visualise the company's EV chargers, until the company's bankruptcy in August 2026.</p>
+<p><b>Platform and security.</b> At Capgemini, as technical lead on the Keurig account, I extended the chain of trust from the boot loader into the root filesystem: the kernel verifies an RSA-2048 / PKCS#1 signature and refuses to mount any image that does not match, so partitions can be upgraded without re-signing U-Boot or the device tree. At Invenco I co-designed the mutual-authentication protocol for payment terminals, with elliptic-curve keys provisioned into NXP TrustZone, RSA key transport and re-authentication every five minutes, and wrote kernel modules for secure elements on i.MX6 / i.MX8 with Yocto.</p>
+<p><b>Technical leadership.</b> I was the sole architect of the C framework that has carried all of Losango's business software for over 20 years; I led a multi-company programme with STi/Toshiba and the Eldorado Research Centre that took a secure-boot Android tablet to factory production; and on the Keurig account I owned the architecture, toolchain and CI/CD decisions and mentored the engineers who built on them. I am equally comfortable as the technical anchor of a distributed team or as a hands-on member of a Scrum team.</p>
+<p>Outside paid work I keep building, specification first and with automated tests: arduinoEmu, a microcontroller emulator and debugger that lets firmware be tested in CI without hardware; TUIRadio, a software-defined radio receiver hardened against hostile input; and the libraries beneath them, all on github.com/solariun.</p>
+<p>I am based in Veldhoven, available now, and comfortable with on-site, hybrid and distributed teams. I would welcome the opportunity to discuss how I can contribute to your platform and product roadmap.</p>
+<p>Kind regards,<br>Gustavo Campos</p>
+</div>
+
+<!-- ============================== CV ============================== -->
+<div class="page-break"></div>
+
+<header>
+  <img src="../assets/photo.jpg" alt="">
+  <div>
+    <h1>Gustavo Campos</h1>
+    <div class="title">Senior Embedded Linux Software Architect · Platform Security · Technical Lead</div>
+    <div class="contact">lgustavocampos@gmail.com<span class="sep">·</span>+31 621 913 818<span class="sep">·</span>Veldhoven, NL<span class="sep">·</span>available now<br>linkedin.com/in/lgustavocampos<span class="sep">·</span>github.com/solariun</div>
+  </div>
+</header>
+
+<h2 class="first">PROFILE</h2>
+<div class="profile">
+<p>Embedded Linux software architect, expert in C and C++11, working at the boundary between hardware, kernel and user space: kernel modules and device drivers, Yocto BSPs, secure boot and hardened production services, on NXP i.MX6/8, ARM Cortex-M, STM32 and ESP32. Security is designed into the platform from the first decision, from the boot loader's chain of trust to mutual device authentication. Technical lead on first-of-their-kind products and sole architect of frameworks still in production after 20 years; most recently at ASML and Invenco.</p>
+</div>
+
+<div class="wins">
+<div class="lbl">SELECTED ACHIEVEMENTS</div>
+<ul>
+<li><b>Chain of trust into the root filesystem</b> (Capgemini, for Keurig): kernel-level RSA-2048 / PKCS#1 verification refuses to mount any unsigned image, so system and application partitions upgrade without re-signing U-Boot or the device tree, removing a bricking risk from every update.</li>
+<li><b>Feature lead at ASML</b> for the earthquake feature (MSD and EDV) on the Air Mount system, with FFT-based KPI analysis over machine sensor data.</li>
+<li><b>Mutual authentication for payment terminals</b> (Invenco): co-designed a three-layer protocol with factory-provisioned elliptic-curve keys in NXP TrustZone, RSA key transport and re-authentication every 5 minutes.</li>
+<li><b>Multi-company technical lead</b> (Estácio, with STi/Toshiba and the Eldorado Research Centre): a secure-boot Android tablet taken from component selection to factory production.</li>
+<li><b>Sole architect</b> of the C framework under all of Losango's business software, in continuous production for over 20 years.</li>
+</ul>
+</div>
+
+<h2>CORE SKILLS</h2>
+<table class="skills">
+<tr><td class="k">Embedded Linux &amp; kernel</td><td>Kernel modules, device drivers, kernel ↔ user-space interfaces, Yocto / OpenEmbedded BSP, U-Boot, secure boot, signed read-only rootfs, hardened production systemd (sandboxing, OOM and scheduling tuning), Ubuntu Core / Snap, OTA update strategy</td></tr>
+<tr><td class="k">Security architecture</td><td>Hardware-rooted chain of trust (boot image → U-Boot → kernel → verified rootfs), mutual device authentication, session-key establishment, periodic re-authentication, credential expiry and revocation, factory key provisioning</td></tr>
+<tr><td class="k">Cryptography &amp; secure hardware</td><td>RSA-2048 / PKCS#1 signatures and key transport, elliptic-curve cryptography, 3DES session keys, challenge–response, Linux kernel crypto API; NXP TrustZone secure world, NXP secure elements, tamper-resistant interfaces</td></tr>
+<tr><td class="k">Architecture &amp; leadership</td><td>Platform and framework architecture, HAL layers, event-driven and real-time control software, technical authority on client accounts, toolchain and CI/CD governance, cross-organisational leadership, onboarding and mentoring</td></tr>
+<tr><td class="k">Microcontrollers &amp; RTOS</td><td>FreeRTOS in production, bare metal and cooperative schedulers on STM32, ESP32 / ESP8266, AVR, SAMD21 / SAM3X8E and ARM Cortex-M; NXP i.MX6/8 SoCs</td></tr>
+<tr><td class="k">Low-level interfaces &amp; debug</td><td>SPI, I2C, UART, GPIO, interrupts, register-level programming; datasheet-driven bring-up with oscilloscope, logic analyser, JTAG and GDB; emulator-based firmware debugging</td></tr>
+<tr><td class="k">Signal processing</td><td>FFT-based analysis of sensor data for KPIs, filtering, DSP pipelines, software-defined radio, demodulation and forward error correction</td></tr>
+<tr><td class="k">Emulation &amp; debug tooling</td><td>Instruction-set and peripheral emulation (AVR, ARMv6-M, ARMv7-M), DWARF debug information, GDB remote protocol server, Debug Adapter Protocol, firmware regression tests in CI</td></tr>
+<tr><td class="k">Security review &amp; hardening</td><td>Secure code review in C and C++11, systemd sandboxing, request and output limits, TLS and token authentication, pinned and verified dependencies, ASan / UBSan and hostile-input fuzzing</td></tr>
+<tr><td class="k">Connectivity</td><td>BLE, Wi-Fi provisioning and OTA, TCP/IP at stack level (Level-3 specialist), MQTT, HTTP, sockets, AX.25</td></tr>
+<tr><td class="k">Languages</td><td>C (30+ years, expert), C++11 (expert), Python, Shell / Bash, Java</td></tr>
+<tr><td class="k">Engineering practice</td><td>Spec-driven development, TDD, SOLID, code review, pair programming, CI/CD, automated unit and integration tests, ASan / UBSan and fuzzing, CMake, Git, GitHub Actions, Agile / Scrum</td></tr>
+</table>
+
+<h2>EXPERIENCE</h2>
+
+<div class="job">
+<div class="jh"><div class="who"><span class="co">We Drive Solar</span> — Senior System Engineer / Embedded Software</div><div class="when">Jul 2026 – Oct 2026</div></div>
+<div class="intro">Joined the engineering team of We Drive Solar in Hengelo, a Dutch pioneer in bidirectional (V2G / V2H) EV charging, to provide software engineering support for the Vehicle-to-Home project with Renault.</div>
+<ul>
+<li>Within the onboarding period, designed and built a TUI environment to manage and visualise all EV charger parameters, covering both local units and the remote chargers in the field managed by the company.</li>
+<li>Technical sparring partner and coach for the software engineering team: challenged ideas, offered new perspectives and introduced tools and approaches that the team adopted, as the reference letter records.</li>
+<li>Employment ended when the production and engineering companies were declared bankrupt (Rechtbank Overijssel, 28 August 2026), unrelated to performance as the reference letter confirms; remained available to the court-appointed curator until mid-October 2026.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="jh"><div class="who"><span class="co">ASML</span> — Senior Embedded Software Engineer</div><div class="when">Jul 2024 – Jul 2026</div></div>
+<div class="intro">FC-032 System Dynamics team, Air Mount project. Designed and delivered features at the boundary between low-level mechatronic control and application-layer frameworks, under a strict engineering process.</div>
+<ul>
+<li><b>Feature lead, earthquake feature (MSD and EDV):</b> led the feature from specification through implementation. Because of its complexity the feature is still under assessment; data collection from customer machines is now in deployment, so the algorithm can be fine-tuned on real field data.</li>
+<li><b>Signal analysis for KPIs:</b> implemented FFT-based analysis across several types of data sources to derive and monitor system KPIs.</li>
+<li><b>Sensor data pipeline with R&amp;D:</b> worked with an R&amp;D team to improve how sensor data is collected, filtered and sorted against KPIs.</li>
+<li><b>Control software:</b> specified and implemented real-time C++11 control components interfacing with high-precision actuator and sensor systems, on embedded targets and in host-side simulation environments.</li>
+<li><b>Framework layers:</b> designed HAL-style layers that abstract hardware-level control behaviour into clean, testable, maintainable interfaces, so upstream software teams depend on a defined contract rather than on hardware detail.</li>
+<li><b>Engineering process:</b> SOLID design, systematic code review, automated unit and integration tests, and CI/CD integration pipelines.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="jh"><div class="who"><span class="co">Invenco</span> — Senior Embedded Software Engineer</div><div class="when">Sep 2022 – Jun 2024</div></div>
+<div class="intro">Embedded firmware and platform engineering for hardened payment-terminal SoCs (NXP i.MX6 / i.MX8) in a security-critical payments environment, combining Yocto Linux BSP work, secure hardware integration, FreeRTOS microcontroller work and user-space service design.</div>
+<ul>
+<li><b>Mutual device authentication and session keys:</b> co-designed a three-layer secure channel between a new device and the host unit. Elliptic-curve keys were provisioned on the factory floor into an NXP TrustZone secure world on both sides, which carried out all elliptic-curve operations. The unit issues a challenge and verifies the device's transformed response; a 3DES session key is then delivered by RSA key transport, and a second challenge–response runs on the symmetric layer before any application traffic. The full handshake repeats every 5 minutes, bounding the exposure of any single session key.</li>
+<li><b>New device design:</b> co-designed the device itself, integrating sensor fusion, camera capture, real-time image decoding and cryptographic attestation, from firmware through kernel to user-space orchestration.</li>
+<li><b>Kernel development in C:</b> secure-element drivers, hardware abstraction layers and custom peripheral interfaces.</li>
+<li><b>Yocto / OpenEmbedded BSP</b> for i.MX6 / i.MX8: layer configuration, recipe authoring and kernel customisation.</li>
+<li><b>Companion microcontrollers:</b> FreeRTOS task design, inter-processor communication and interrupt-driven I/O; SPI, I2C and UART bring-up of secure elements, sensors and custom peripherals with oscilloscope and logic analyser.</li>
+<li>TDD, code review and CI/CD throughout; user-space services in C and C++11.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="jh"><div class="who"><span class="co">Capgemini Engineering</span> (Keurig US) — Advanced Expert Embedded / Senior Technical Lead</div><div class="when">Dec 2018 – Aug 2022</div></div>
+<div class="intro">Advanced Expert and Technical Lead on Capgemini's strategic Keurig account. Led the architecture, design and delivery of a connected appliance platform combining Wi-Fi, computer vision and a secure cloud-connected service architecture, as the primary technical authority for the engineering team.</div>
+<ul>
+<li><b>Platform expert and technical reference:</b> owned the architectural decisions, toolchain governance and CI/CD pipeline design; onboarded and mentored new engineers and made sure design decisions were carried through into the team's implementation.</li>
+<li><b>Signed read-only rootfs, extending the chain of trust:</b> extended an embedded Linux read-only filesystem driver to verify images in the kernel, with an RSA-2048 key store on the Linux kernel crypto API and PKCS#1 encoding. Images are signed during the CI/CD build; at mount time the kernel refuses any image whose signature does not match. Because the kernel is part of the processor-authenticated boot image, trust runs unbroken from the hardware into the rootfs, and the system and application partitions can be upgraded without re-signing U-Boot or the device tree, removing a bricking risk from every update.</li>
+<li><b>BLE medical wearable:</b> designed the registration and session protocols for a medical smartwatch paired with a phone. An NXP secure element in the watch holds a factory-provisioned elliptic-curve key; the server delivers the matching certificate to the phone, the two complete a challenge–response, and the phone then establishes a 3DES session key, with re-authentication every 5 minutes.</li>
+<li><b>Ubuntu Core / Snap architecture:</b> Snap packaging, Ubuntu Core configuration, offline installation pipeline and the overall update strategy.</li>
+<li><b>Wi-Fi connectivity:</b> designed and implemented the Wi-Fi integration for the appliance: secure provisioning, cloud telemetry and OTA update channels.</li>
+<li><b>Computer vision:</b> contributed to the in-place pod-recognition pipeline, integrating camera input with real-time image processing to identify capsule types without user interaction.</li>
+<li>Designed a remote-capable, plugin-based C++ logger engine (journal, syslog, MQTT) and a self-contained splash-screen subsystem; FreeRTOS and SPI / I2C / UART work on companion MCUs.</li>
+<li>Promoted TDD, SOLID, refactoring and pair programming; led internal meetups on systemd, Ubuntu Core / Snap and cooperative threading.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="jh"><div class="who"><span class="co">Ericsson</span> — Senior Embedded SW Developer &amp; Low-Level Analyst</div><div class="when">Apr 2017 – Dec 2018</div></div>
+<div class="intro">Level-3 specialist and senior technical authority: low-level Unix systems development and TCP/IP protocol analysis for large-scale telecom infrastructure.</div>
+<ul>
+<li><b>TCP/IP protocol specialist:</b> designed and analysed stack behaviour at socket, transport and session layers; resolved critical defects in high-volume network processing paths.</li>
+<li>Designed protocol timing, congestion handling and state machines for network services.</li>
+<li>Senior development in C, C++ and Java on Unix; Shell tooling for automation and diagnostics.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="jh"><div class="who"><span class="co">TIM Brasil</span> — Senior Embedded Programmer / Telecom Analyst — TIM Live</div><div class="when">Jan 2015 – Apr 2017</div></div>
+<div class="intro">National-scale broadband platform delivering internet over fibre and copper; focus on platform stability and fault prevention.</div>
+<ul>
+<li>Designed and developed embedded and back-end services in C / C++, Java and Shell for the broadband platform.</li>
+<li>Owned on-demand protocol compliance monitoring at the platform layer, and drove proactive fault detection to find service degradation before customers were affected.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="jh"><div class="who"><span class="co">Me Digital Tecnologia</span> — Senior R&amp;D Engineer / Embedded Systems Researcher</div><div class="when">Feb 2011 – Oct 2014</div></div>
+<div class="intro">Head of a newly created R&amp;D and Innovation sector: set its technical direction across research, low-level systems and product delivery, and turned its work into the company's product suite.</div>
+<ul>
+<li><b>SSO platform:</b> architected a single sign-on platform offered to the company's clients and integrated with their Joomla and Moodle deployments; after sign-in, the relying institution is challenged and a short-lived session token, valid for one minute and checked on every transaction, is renewed until sign-off.</li>
+<li><b>Virtual Private Services Network:</b> designed a protocol that multiplexes access to many authorised services over one encrypted TCP/IP connection without exposing network topology, with three-phase authentication, re-authentication every minute and revocation of compromised credentials; passwords are never transmitted.</li>
+<li><b>Cryptographic research:</b> designed Y45Crypt, a hybrid symmetric / asymmetric scheme licensed to the company and used in its products.</li>
+<li><b>Remote Data Vault:</b> architected a cloud-hosted, MySQL-backed vault with mirroring and high availability.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="jh"><div class="who"><span class="co">Estácio</span> — Senior Embedded Software Engineer — Technical Lead</div><div class="when">Aug 2008 – Dec 2011</div></div>
+<div class="intro">Technical lead and architect across several initiatives, culminating in the Educational Tablet: a funded multi-company programme delivering a custom Android device with SoC-level cryptographic security.</div>
+<ul>
+<li><b>Secure boot architecture:</b> designed and licensed the cryptographic framework that secured the tablet's entire boot chain at U-Boot level.</li>
+<li><b>Multi-company technical lead:</b> led the team at the Eldorado Research Centre, with STi/Toshiba, responsible for Android customisation, remote device management and 3G integration.</li>
+<li><b>Full industrial lifecycle:</b> hardware component selection, SoC integration, OS, remote management, factory production, delivery logistics and post-launch monitoring.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="jh"><div class="who"><span class="co">Losango</span> — Senior Embedded Software Engineer Consultant</div><div class="when">Dec 2000 – Feb 2008</div></div>
+<div class="intro">Sole architect and lead engineer of the company's internal C framework, the foundation of all Losango business software for over two decades.</div>
+<ul>
+<li><b>C framework:</b> queues, stacks and trees, TRY / CATCH emulation, socket abstractions, file management and multi-database connectivity (Sybase, Oracle, MySQL) in one library.</li>
+<li><b>Services built on it:</b> a minimal multi-instance HTTP/1.1 server (an early microservice design), an asynchronous MQSeries dispatcher routing to downstream services, a database caching service for high-traffic queries, and the company's SSO core.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="jh"><div class="who"><span class="co">Sun Microsystems</span> — Advanced Unix Embedded Developer (remote)</div><div class="when">Feb 2000 – Aug 2005</div></div>
+<ul>
+<li>Contributor to the Solaris 10 x86 port in an internationally distributed team: ported Linux applications, tooling, manual pages and kernel modules to x86 Solaris.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="jh"><div class="who"><span class="co">ProexNet / Net2000</span> — Lead C / Shell Developer</div><div class="when">Feb 1995 – Jan 1998</div></div>
+<ul>
+<li>Led the technical evolution of the Solariun BBS into a full ISP, bridging dial-up BBS services and TCP/IP internet access.</li>
+<li>Architected a cooperative-threaded server in Borland C++ managing 32 modems through a multi-serial board, interleaving modem I/O with TCP/IP service state in real time; designed the first fax and email balance-notification service of any ISP in Brazil.</li>
+</ul>
+</div>
+
+<h2>EDUCATION &amp; LANGUAGES</h2>
+<p><b>Education:</b> Universidade Estácio de Sá — English Language, Literature &amp; Letters<span style="color:#aaa"> · </span><b>Languages:</b> English (professional), Portuguese (native)</p>
+
+<h2>REFERENCES</h2>
+<blockquote>“His seniority, technical depth, and ability to quickly understand complex software and engineering challenges were already clearly evident.” … “I therefore have no hesitation in recommending Gustavo for a senior embedded software engineering position.”</blockquote>
+<div class="ref"><b>Martijn Scheltens</b>, Former Engineering Manager, We Drive Solar · full letter of reference (2 October 2026) attached as the last page.</div>
+
+<h2 class="page-break">OPEN SOURCE</h2>
+<div class="projects">
+<p class="pintro">Open-source, outside paid work: spec-driven, C++11 with no third-party dependencies (easyai: C++17), tested in CI on Linux and macOS.</p>
+
+<div class="proj">
+<div class="jh"><div class="who"><span class="co">easyai</span></div><div class="meta">Flagship · C++17 · MIT · <span class="url">github.com/solariun/easyai</span></div></div>
+<div class="intro">Self-hosted AI agent platform for Linux: one command installs a hardened service that gives the user a private ChatGPT on their own hardware, behind their own firewall.</div>
+<ul>
+<li>One C++17 library (llama.cpp engine, agent sessions, tools, RAG, MCP server and client) with thin binaries on top; speaks the OpenAI, Ollama and MCP protocols from one process.</li>
+<li>Hardened systemd service, pinned and SHA-256-verified dependencies, optional TLS and Bearer authentication; 11 AI-assisted security review passes, every finding fixed personally.</li>
+<li>Runs a 321B-parameter mixture-of-experts model on a mini-PC by paging experts from disk; voice in and out via whisper.cpp and Kokoro.</li>
+</ul>
+</div>
+
+<div class="proj">
+<div class="jh"><div class="who"><span class="co">arduinoEmu + edb</span></div><div class="meta">C++11 · AVR + ARM Cortex-M · MIT · <span class="url">github.com/solariun/arduinoEmu</span></div></div>
+<div class="intro">Microcontroller emulator and debugger for the terminal that runs unmodified Arduino firmware on five boards: Nano, Mega 2560, ATtiny2313, Zero and Due.</div>
+<ul>
+<li><b>Why it matters:</b> the emulated board is deterministic and scriptable, so a timing or peripheral fault is stepped through at source level on a laptop and then kept as a regression test in CI, with no hardware attached.</li>
+<li><b>edb</b>, one debugger core with three front ends: a gdb-style command line, VS Code over the Debug Adapter Protocol, and the GDB remote protocol for arm-none-eabi-gdb and avr-gdb; its own DWARF 2–5 reader.</li>
+</ul>
+</div>
+
+<div class="proj">
+<div class="jh"><div class="who"><span class="co">TUIRadio</span></div><div class="meta">C++11 · Linux + macOS · GPL-3.0 · <span class="url">github.com/solariun/TUIRadio</span></div></div>
+<div class="intro">Software-defined radio receiver for the terminal: one static binary with its own USB drivers (RTL-SDR, HackRF, SDRplay, ICOM), DSP, decoders and video codecs, from HF to 6 GHz.</div>
+<ul>
+<li>Analogue and digital modes, ADS-B, AIS, APRS, DAB / DRM and DVB-T2, with H.264 and HEVC decoders written from the ITU-T standards; a one-button emergency (EMCOMM) panel.</li>
+<li>Built for hostile input: decoders fuzzed with about 195 million crafted inputs under ASan / UBSan; static release binaries with SHA-256 sums.</li>
+</ul>
+</div>
+
+<div class="proj">
+<div class="jh"><div class="who"><span class="co">Graphicx</span></div><div class="meta">C++11 · MIT · <span class="url">github.com/solariun/Graphicx</span></div></div>
+<div class="intro">Terminal graphics and UI toolkit beneath TUIRadio and arduinoEmu: about 40 widgets, 60 fps differential rendering, offscreen rendering for automated UI tests, two security reviews.</div>
+</div>
+
+<div class="proj">
+<div class="jh"><div class="who"><span class="co">AtomicX</span> · <span class="co">CorePartitionOS</span></div><div class="meta">C++11 / C99 · MIT · <span class="url">github.com/solariun/atomicx</span></div></div>
+<div class="intro">Cooperative threading for microcontrollers with 512 bytes of RAM up to Linux hosts, with no assembly: threads, queues, semaphores, mutexes and message brokers; tested on AVR, ESP8266 / ESP32, STM32, Cortex-M0 / M3 and RISC-V.</div>
+</div>
+
+<div class="proj">
+<div class="jh"><div class="who"><span class="co">AX25Toolkit</span></div><div class="meta">C++11 · Linux + macOS · <span class="url">github.com/solariun/ax25toolkit</span></div></div>
+<div class="intro">AX.25 packet radio over KISS: a Bluetooth bridge that turns handheld radios into TNCs, a software modem, and a multi-connection BBS with a built-in scripting engine; 194 GoogleTest tests.</div>
+</div>
+</div>
+
+</body>
+</html>
